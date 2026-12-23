@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="cs" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patellofemoral Treatment Planner (PFTP)</title>
+    <meta
+      name="description"
+      content="Odborně nevalidovaný podpůrný rozhodovací nástroj pro ortopedické chirurgy při léčbě femoropatelární dysplazie a patelární instability."
+    />
+    <meta property="og:title" content="Patellofemoral Treatment Planner (PFTP)" />
+    <meta
+      property="og:description"
+      content="Odborně nevalidovaný podpůrný rozhodovací nástroj pro ortopedické chirurgy při léčbě femoropatelární dysplazie a patelární instability."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        var STORAGE_KEY = 'pftp_theme';
+        function applyTheme(mode) {
+          if (mode === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        }
+        try {
+          applyTheme(localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark');
+        } catch (e) {
+          applyTheme('dark');
+        }
+        window.__pftpGetTheme = function () {
+          return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        };
+        window.__pftpSetTheme = function (mode) {
+          var normalized = mode === 'light' ? 'light' : 'dark';
+          applyTheme(normalized);
+          try {
+            localStorage.setItem(STORAGE_KEY, normalized);
+          } catch (e) {}
+        };
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[var(--ot-bg-canvas)] text-[var(--ot-text-primary)] antialiased selection:bg-sky-500/20 selection:text-sky-900 dark:selection:text-sky-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Ortotrauma LAB Dual-Theme Design System (Light & Radiology Dark Mode)
+ * Centralizované sémantické tokeny pro produktovou rodinu ortotrauma-lab.cz
+ */
+@layer base {
+  :root {
+    --ot-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --ot-font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+    --ot-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Surfaces & Canvas (Clinical Light Mode) */
+    --ot-bg-canvas: #f3f6fb;
+    --ot-surface-header: rgba(255, 255, 255, 0.92);
+    --ot-surface-card: #ffffff;
+    --ot-surface-subtle: #f1f5f9;
+    --ot-surface-well: #e6ecf4;
+    --ot-surface-input: #ffffff;
+    --ot-border-hairline: #dfe6f0;
+    --ot-border-strong: #c8d3e2;
+
+    /* Text Hierarchy */
+    --ot-text-primary: #0f172a;
+    --ot-text-secondary: #334155;
+    --ot-text-muted: #64748b;
+
+    /* Precision Clinical Blue & Surgical Teal Accents */
+    --ot-accent-blue: #0369a1;
+    --ot-accent-blue-btn: #0369a1;
+    --ot-accent-blue-hover: #075985;
+    --ot-accent-blue-soft: #f0f9ff;
+    --ot-accent-blue-border: #bae6fd;
+
+    --ot-accent-teal: #0d9488;
+    --ot-accent-teal-btn: #0d9488;
+    --ot-accent-teal-dark: #0f766e;
+    --ot-accent-teal-soft: #f0fdfa;
+    --ot-accent-teal-border: #99f6e4;
+
+    /* Geometry */
+    --ot-radius-card: 0.625rem;
+    --ot-radius-control: 0.4375rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    /* Surfaces & Canvas (Ortotrauma LAB Radiology Dark Mode) */
+    --ot-bg-canvas: #070b12;
+    --ot-surface-header: rgba(11, 17, 30, 0.88);
+    --ot-surface-card: #0f1726;
+    --ot-surface-subtle: #151f32;
+    --ot-surface-well: #1b273d;
+    --ot-surface-input: #0b1220;
+    --ot-border-hairline: #1f2d45;
+    --ot-border-strong: #314463;
+
+    /* Text Hierarchy */
+    --ot-text-primary: #f1f5f9;
+    --ot-text-secondary: #cbd5e1;
+    --ot-text-muted: #94a3b8;
+
+    /* Luminous Diagnostic Sky & Surgical Teal Accents */
+    --ot-accent-blue: #38bdf8;
+    --ot-accent-blue-btn: #0284c7;
+    --ot-accent-blue-hover: #0369a1;
+    --ot-accent-blue-soft: rgba(56, 189, 248, 0.12);
+    --ot-accent-blue-border: rgba(56, 189, 248, 0.34);
+
+    --ot-accent-teal: #2dd4bf;
+    --ot-accent-teal-btn: #0d9488;
+    --ot-accent-teal-dark: #2dd4bf;
+    --ot-accent-teal-soft: rgba(45, 212, 191, 0.11);
+    --ot-accent-teal-border: rgba(45, 212, 191, 0.30);
+
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--ot-font-sans);
+    background-color: var(--ot-bg-canvas);
+    color: var(--ot-text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--ot-font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--ot-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ot-card {
+  background-color: var(--ot-surface-card);
+  border: 1px solid var(--ot-border-hairline);
+  border-radius: var(--ot-radius-card);
+}
+
+.ot-card-subtle {
+  background-color: var(--ot-surface-subtle);
+  border: 1px solid var(--ot-border-hairline);
+  border-radius: var(--ot-radius-card);
+}
+
+.ot-input {
+  background-color: var(--ot-surface-input);
+  border: 1px solid var(--ot-border-strong);
+  color: var(--ot-text-primary);
+  border-radius: var(--ot-radius-control);
+}
+
+.ot-input:focus {
+  outline: none;
+  border-color: var(--ot-accent-blue);
+}
+
+.ot-well {
+  background-color: var(--ot-surface-well);
+  border: 1px solid var(--ot-border-hairline);
+  border-radius: var(--ot-radius-control);
+}
+
+.ot-stepper-btn {
+  background-color: var(--ot-surface-card);
+  border: 1px solid var(--ot-border-strong);
+  color: var(--ot-text-secondary);
+}
+
+.ot-stepper-btn:hover {
+  background-color: var(--ot-surface-subtle);
+  color: var(--ot-text-primary);
+}
+
+@media print {
+  :root,
+  .dark {
+    --ot-bg-canvas: #ffffff;
+    --ot-surface-card: #ffffff;
+    --ot-surface-subtle: #f8fafc;
+    --ot-surface-well: #f1f5f9;
+    --ot-surface-input: #ffffff;
+    --ot-border-hairline: #cbd5e1;
+    --ot-border-strong: #94a3b8;
+    --ot-text-primary: #0f172a;
+    --ot-text-secondary: #334155;
+    --ot-text-muted: #64748b;
+    --ot-accent-blue: #0369a1;
+    --ot-accent-teal: #0d9488;
+    --ot-accent-teal-dark: #0f766e;
+    color-scheme: light;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-only-container section,
+  .print-only-container section > div > div {
+    break-inside: avoid;
+  }
+}
