@@ -5,6 +5,7 @@ import { DecisionOutputPanel } from './components/DecisionOutputPanel';
 import { DecisionTreeView } from './components/DecisionTreeView';
 import { EvidenceView } from './components/EvidenceView';
 import { ProceduresView } from './components/ProceduresView';
+import { OfflineIndicator } from './components/PWAInstallButton';
 import { ReportView } from './components/ReportView';
 import { AppView, TopBar } from './components/TopBar';
 import { CLINICAL_PRESETS, DEFAULT_PATIENT_CASE } from './data/presets';
@@ -382,16 +383,19 @@ export const PftpPlannerModule: React.FC<PftpPlannerModuleProps> = ({
       </div>
 
       {!embedded && (
-        <footer className="no-print border-t border-[var(--ot-border-hairline)] bg-[var(--ot-surface-card)] mt-6">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--ot-text-muted)]">
-            <span className="font-medium text-[var(--ot-text-primary)]">
-              Ortotrauma LAB · Patellofemoral Treatment Planner (PFTP) · Odborně nevalidovaný podpůrný nástroj
-            </span>
-            <span>
-              Automatické unit a integrační testy neprokazují klinickou validitu ani bezpečnost v praxi · Nenahrazuje úsudek lékaře
-            </span>
-          </div>
-        </footer>
+        <>
+          <footer className="no-print border-t border-[var(--ot-border-hairline)] bg-[var(--ot-surface-card)] mt-6">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--ot-text-muted)]">
+              <span className="font-medium text-[var(--ot-text-primary)]">
+                Ortotrauma LAB · Patellofemoral Treatment Planner (PFTP) · Odborně nevalidovaný podpůrný nástroj
+              </span>
+              <span>
+                Automatické unit a integrační testy neprokazují klinickou validitu ani bezpečnost v praxi · Nenahrazuje úsudek lékaře
+              </span>
+            </div>
+          </footer>
+          <OfflineIndicator />
+        </>
       )}
     </div>
   );

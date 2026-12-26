@@ -15,14 +15,27 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#070b12" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PFTP" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
       (function () {
         var STORAGE_KEY = 'pftp_theme';
         function applyTheme(mode) {
-          if (mode === 'light') {
+          var isLight = mode === 'light';
+          if (isLight) {
             document.documentElement.classList.remove('dark');
           } else {
             document.documentElement.classList.add('dark');
+          }
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', isLight ? '#f3f6fb' : '#070b12');
           }
         }
         try {

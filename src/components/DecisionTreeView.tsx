@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -151,6 +151,7 @@ function TreeNumberField({
   max,
   placeholder,
   quickValues,
+  allowEmpty = true,
   onChange,
 }: {
   label: string;
@@ -161,16 +162,31 @@ function TreeNumberField({
   max?: number;
   placeholder: string;
   quickValues?: number[];
+  allowEmpty?: boolean;
   onChange: (val: number | null) => void;
 }) {
+  const [draft, setDraft] = useState<string>(() =>
+    value !== null && value !== undefined ? String(value) : ''
+  );
+  const isFocusedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isFocusedRef.current) {
+      setDraft(value !== null && value !== undefined ? String(value) : '');
+    }
+  }, [value]);
+
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
         <label className="text-xs font-medium text-[var(--ot-text-secondary)]">{label}</label>
-        {value !== null && value !== undefined && (
+        {allowEmpty && value !== null && value !== undefined && (
           <button
             type="button"
-            onClick={() => onChange(null)}
+            onClick={() => {
+              setDraft('');
+              onChange(null);
+            }}
             className="text-[11px] text-[var(--ot-text-muted)] hover:text-[var(--ot-accent-blue)] cursor-pointer"
           >
             Vymazat
@@ -181,18 +197,50 @@ function TreeNumberField({
         <div className="flex items-center gap-1.5">
           <input
             type="number"
+            inputMode={step < 1 ? 'decimal' : 'numeric'}
             step={step}
             min={min}
             max={max}
-            value={value ?? ''}
+            value={draft}
             placeholder={placeholder}
+            onFocus={() => {
+              isFocusedRef.current = true;
+            }}
             onChange={(e) => {
               const raw = e.target.value;
+              setDraft(raw);
               if (raw === '') {
-                onChange(null);
-              } else {
-                const num = Number(raw);
-                if (!Number.isNaN(num)) onChange(num);
+                if (allowEmpty) onChange(null);
+                return;
+              }
+              const num = Number(raw.replace(',', '.'));
+              if (!Number.isNaN(num)) {
+                const withinMin = min === undefined || num >= min;
+                const withinMax = max === undefined || num <= max;
+                if (allowEmpty || (withinMin && withinMax)) {
+                  onChange(num);
+                }
+              }
+            }}
+            onBlur={() => {
+              isFocusedRef.current = false;
+              if (draft.trim() === '') {
+                if (!allowEmpty) {
+                  setDraft(value !== null && value !== undefined ? String(value) : '');
+                }
+                return;
+              }
+              const num = Number(draft.replace(',', '.'));
+              if (Number.isNaN(num)) {
+                setDraft(value !== null && value !== undefined ? String(value) : '');
+                return;
+              }
+              if (!allowEmpty) {
+                let clamped = num;
+                if (min !== undefined) clamped = Math.max(min, clamped);
+                if (max !== undefined) clamped = Math.min(max, clamped);
+                setDraft(String(clamped));
+                if (clamped !== value) onChange(clamped);
               }
             }}
             className="w-28 h-9 px-2.5 ot-input text-xs font-mono-tabular"
@@ -740,6 +788,7 @@ export const DecisionTreeView: React.FC<DecisionTreeViewProps> = ({
                       min={6}
                       max={75}
                       placeholder="20"
+                      allowEmpty={false}
                       quickValues={[12, 14, 16, 20, 26, 35]}
                       onChange={(val) =>
                         updateCase((draft) => {

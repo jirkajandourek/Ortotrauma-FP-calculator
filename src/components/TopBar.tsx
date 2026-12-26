@@ -1,5 +1,6 @@
 import React from 'react';
 import { RotateCcw } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 export type AppView =
   | 'assessment'
@@ -29,11 +30,11 @@ export const TopBar: React.FC<TopBarProps> = ({
 }) => {
   return (
     <header className="no-print sticky top-0 z-30 bg-[var(--ot-surface-header)] backdrop-blur-md border-b border-[var(--ot-border-hairline)]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-6">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
         <button
           type="button"
           onClick={() => onSelectView('assessment')}
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 cursor-pointer group"
+          className="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 cursor-pointer group"
         >
           <svg
             width="24"
@@ -68,14 +69,17 @@ export const TopBar: React.FC<TopBarProps> = ({
               strokeLinecap="round"
             />
           </svg>
-          <span className="font-display text-sm sm:text-base font-bold tracking-tight text-[var(--ot-text-primary)] group-hover:text-[var(--ot-accent-blue)] transition-colors">
+          <span className="font-display text-sm sm:text-base font-bold tracking-tight text-[var(--ot-text-primary)] group-hover:text-[var(--ot-accent-blue)] transition-colors sm:hidden whitespace-nowrap">
+            PFTP
+          </span>
+          <span className="hidden sm:inline font-display text-sm sm:text-base font-bold tracking-tight text-[var(--ot-text-primary)] group-hover:text-[var(--ot-accent-blue)] transition-colors truncate">
             Patellofemoral Treatment Planner
           </span>
         </button>
 
         <nav
           aria-label="Hlavní navigace"
-          className="hidden md:flex items-center gap-6 overflow-x-auto"
+          className="hidden md:flex items-center gap-5 lg:gap-6 overflow-x-auto"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeView === item.id;
@@ -96,13 +100,14 @@ export const TopBar: React.FC<TopBarProps> = ({
           })}
         </nav>
 
-        <div className="flex items-center shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          <PWAInstallButton />
           <button
             type="button"
             onClick={onResetCase}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-[var(--ot-accent-blue-btn)] rounded-[var(--ot-radius-control)] hover:bg-[var(--ot-accent-blue-hover)] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 text-xs font-medium text-white bg-[var(--ot-accent-blue-btn)] rounded-[var(--ot-radius-control)] hover:bg-[var(--ot-accent-blue-hover)] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-3.5 h-3.5 shrink-0" />
             <span>Nový případ</span>
           </button>
         </div>

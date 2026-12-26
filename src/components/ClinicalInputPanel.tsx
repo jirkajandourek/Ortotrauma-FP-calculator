@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -146,6 +146,15 @@ function NullableNumberField({
   isBorderline?: (v: number) => boolean;
   onChange: (val: number | null) => void;
 }) {
+  const [draft, setDraft] = useState<string>(() => (value !== null ? String(value) : ''));
+  const isFocusedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isFocusedRef.current) {
+      setDraft(value !== null ? String(value) : '');
+    }
+  }, [value]);
+
   const patho = value !== null && isPathologic?.(value);
   const border = value !== null && !patho && isBorderline?.(value);
 
@@ -192,6 +201,7 @@ function NullableNumberField({
             type="button"
             onClick={() => {
               const next = Math.max(min, Number((value - step).toFixed(2)));
+              setDraft(String(next));
               onChange(next);
             }}
             className="ot-stepper-btn w-8 h-8 flex items-center justify-center rounded-[5px] font-mono-tabular text-sm cursor-pointer"
@@ -202,16 +212,33 @@ function NullableNumberField({
           <div className="relative flex-1">
             <input
               type="number"
-              value={value}
+              inputMode="decimal"
+              value={draft}
               step={step}
               min={min}
               max={max}
+              onFocus={() => {
+                isFocusedRef.current = true;
+              }}
               onChange={(e) => {
-                const parsed = parseFloat(e.target.value);
+                const raw = e.target.value;
+                setDraft(raw);
+                const parsed = parseFloat(raw.replace(',', '.'));
+                if (!Number.isNaN(parsed) && parsed >= min && parsed <= max) {
+                  onChange(parsed);
+                }
+              }}
+              onBlur={() => {
+                isFocusedRef.current = false;
+                const parsed = parseFloat(draft.replace(',', '.'));
                 if (Number.isNaN(parsed)) {
-                  onChange(null);
+                  setDraft(String(value));
                 } else {
-                  onChange(Math.min(max, Math.max(min, parsed)));
+                  const clamped = Math.min(max, Math.max(min, parsed));
+                  setDraft(String(clamped));
+                  if (clamped !== value) {
+                    onChange(clamped);
+                  }
                 }
               }}
               className="ot-input w-full h-8 px-2.5 pr-9 font-mono-tabular text-xs font-medium"
@@ -226,6 +253,7 @@ function NullableNumberField({
             type="button"
             onClick={() => {
               const next = Math.min(max, Number((value + step).toFixed(2)));
+              setDraft(String(next));
               onChange(next);
             }}
             className="ot-stepper-btn w-8 h-8 flex items-center justify-center rounded-[5px] font-mono-tabular text-sm cursor-pointer"
@@ -247,6 +275,15 @@ export const ClinicalInputPanel: React.FC<ClinicalInputPanelProps> = ({
   const { anamnesis, clinical, imaging } = patientCase;
   const [showOptionalScores, setShowOptionalScores] = useState(false);
   const [openMethodology, setOpenMethodology] = useState<MeasurementParameterId | null>(null);
+  const [ageDraft, setAgeDraft] = useState<string>(() => String(anamnesis.age));
+  const isAgeFocusedRef = useRef(false);
+
+  useEffect(() => {
+    if (!isAgeFocusedRef.current) {
+      setAgeDraft(String(anamnesis.age));
+    }
+  }, [anamnesis.age]);
+
   const [directClassificationSystem, setDirectClassificationSystem] = useState<
     'auto_v3' | 'dejour_ad' | 'dejour_v3'
   >(() =>
@@ -445,13 +482,32 @@ export const ClinicalInputPanel: React.FC<ClinicalInputPanelProps> = ({
             <input
               id="patient-age"
               type="number"
+              inputMode="numeric"
               min={6}
               max={75}
-              value={anamnesis.age}
+              value={ageDraft}
+              onFocus={() => {
+                isAgeFocusedRef.current = true;
+              }}
               onChange={(e) => {
-                const v = parseInt(e.target.value, 10);
-                if (!Number.isNaN(v)) {
-                  updateAnamnesis('age', Math.min(75, Math.max(6, v)));
+                const raw = e.target.value;
+                setAgeDraft(raw);
+                const v = parseInt(raw.trim(), 10);
+                if (!Number.isNaN(v) && v >= 6 && v <= 75) {
+                  updateAnamnesis('age', v);
+                }
+              }}
+              onBlur={() => {
+                isAgeFocusedRef.current = false;
+                const parsed = parseInt(ageDraft.trim(), 10);
+                if (Number.isNaN(parsed)) {
+                  setAgeDraft(String(anamnesis.age));
+                  return;
+                }
+                const clamped = Math.min(75, Math.max(6, parsed));
+                setAgeDraft(String(clamped));
+                if (clamped !== anamnesis.age) {
+                  updateAnamnesis('age', clamped);
                 }
               }}
               className="ot-input w-full h-9 px-2.5 font-mono-tabular text-sm font-medium"
